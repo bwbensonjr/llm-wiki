@@ -528,15 +528,21 @@ read-only over `wiki/`; it never reads or alters `raw/`.
 
 - **Renderer** — Quartz v4, pinned in `scripts/build-site.sh`. Quartz is a
   project scaffold, not an npm library, so the script clones the pinned version
-  into `.quartz/` (gitignored), overlays the repo-root `quartz.config.ts`, and
-  builds with `npx quartz build --directory wiki --output public`. Content is
+  into `.quartz/` (gitignored), overlays the repo-root `quartz.config.ts`,
+  `quartz.layout.ts`, and tracked components under `quartz/components/`, and
+  builds with `npm run quartz -- build --directory wiki --output public`. Content is
   read in place; pointing `--directory` at `wiki/` is what structurally excludes
   the `raw/` twins.
-- **Config** — `quartz.config.ts` lives at the repo root and is the only Quartz
-  customization surface. Its `./quartz/...` imports resolve only after the file
-  is copied into `.quartz/`, so an unresolved-import warning in the repo is
+- **Config** — `quartz.config.ts` and `quartz.layout.ts` live at the repo root;
+  custom summary-link components live under `quartz/components/`. These are the
+  tracked Quartz customization surfaces. Their `./quartz/...` imports resolve
+  only after the files are copied into `.quartz/`, so an unresolved-import warning in the repo is
   expected. Keep customization minimal (title, `baseUrl`); wikilink resolution
   relies on `CrawlLinks({ markdownLinkResolution: "shortest" })`.
+- **Summary links** — `Source` opens the HTTP(S) URL in `source:`; `Markdown`
+  opens the captured twin in GitHub's `bwbensonjr/llm-wiki/blob/main/` file view,
+  using `raw:`. Ineligible destinations are omitted independently. Raw twins
+  remain outside the Quartz content root and are not copied into the site.
 - **Deploy** — `.github/workflows/publish.yml` builds and deploys to GitHub
   Pages on push to `main` and on `workflow_dispatch`. Enabling Pages (Settings →
   Pages → Source = GitHub Actions) is a one-time manual maintainer step.

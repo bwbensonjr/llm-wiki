@@ -6,7 +6,8 @@
 // so an "unresolved import" warning here is expected and harmless.
 //
 // We keep Quartz's defaults and customize only the minimum: site title, the
-// GitHub Pages base URL, and a couple of build-cost trims. The published site
+// GitHub Pages base URL, and a couple of build-cost trims. The tracked layout and SummaryLinks component
+// add summary provenance links from existing front matter. The published site
 // is sourced from the curated wiki/ layer only (see scripts/build-site.sh,
 // which passes `--directory wiki`); the immutable raw/ twins are never built.
 

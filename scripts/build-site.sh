@@ -4,7 +4,8 @@
 #
 # Strategy: Quartz v4 is consumed as a project scaffold, not an npm library, so
 # we clone a pinned Quartz into .quartz/ (gitignored), overlay our own
-# quartz.config.ts, and build wiki/ -> public/. Content is read in place via
+# quartz.config.ts, quartz.layout.ts, and summary-link components. Content is
+# built from wiki/ -> public/ in place via
 # `--directory wiki`; it is never copied, which is what structurally excludes the
 # immutable raw/ twins from the published output.
 #
@@ -36,11 +37,13 @@ if [ ! -d "$WORK/.git" ]; then
     https://github.com/jackyzha0/quartz.git "$WORK"
 fi
 
-# Overlay our configuration onto the pinned checkout.
+# Overlay tracked configuration, layout, and summary-link components.
 cp "$ROOT/quartz.config.ts" "$WORK/quartz.config.ts"
+cp "$ROOT/quartz.layout.ts" "$WORK/quartz.layout.ts"
+cp "$ROOT"/quartz/components/SummaryLinks*.tsx "$WORK/quartz/components/"
 
 cd "$WORK"
 npm ci
-npx quartz build --directory "$CONTENT" --output "$OUTPUT"
+npm run quartz -- build --directory "$CONTENT" --output "$OUTPUT"
 
 echo "Built site -> $OUTPUT"
