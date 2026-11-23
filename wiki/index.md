@@ -5,6 +5,8 @@ Catalog of every page in the wiki, grouped by type. Each entry is a
 
 ## Summaries
 
+- [[the-usefulness-of-useless-knowledge|The Usefulness of Useless Knowledge]] - Flexner's defense of curiosity, unforeseen applications, and intellectual freedom as valuable in itself.
+
 - [[formalizing-the-us-tax-code|Formalizing the US tax code]] - Lexifina's Lean-based drafting checks, bounded tax model, and rule searches; translation fidelity limits the guarantees and generalization to other legislation.
 - [[formal-methods-and-the-future-of-programming|Formal methods and the future of programming]] — Jane Street reverses course and embraces formal methods as agentic coding shifts the cost/benefit calculus.
 - [[plotnine-a-grammar-of-graphics-for-python|Plotnine: a grammar of graphics for Python]] — a Python plotting library built on the grammar of graphics, modeled on R's ggplot2.
@@ -57,6 +59,8 @@ Catalog of every page in the wiki, grouped by type. Each entry is a
 
 ## Entities
 
+- [[abraham-flexner|Abraham Flexner]] - educator defending scholarly autonomy and curiosity at the Institute for Advanced Study.
+
 - [[lexifina|Lexifina]] - global-law project applying versioned legislation, AI, and Lean to drafting checks and executable legal models.
 - [[jane-street|Jane Street]] — trading firm known for its OCaml use and language tooling.
 - [[yaron-minsky|Yaron Minsky]] — brought OCaml to Jane Street (2002); author of the formal-methods announcement.
@@ -91,6 +95,8 @@ Catalog of every page in the wiki, grouped by type. Each entry is a
 - [[jonathan-rees|Jonathan Rees]] — Scheme designer and implementer: T, Scheme 48 and its module system, Macros That Work, co-editor of R4RS.
 
 ## Concepts
+
+- [[curiosity-driven-research|Curiosity-Driven Research]] - inquiry motivated by understanding, with uncertain applications and intrinsic intellectual value.
 
 - [[legislation-formalization|Legislation Formalization]] - machine-checkable statutory structures and rules, separating formal consequences from fidelity to legal meaning.
 - [[lean-proof-assistant|Lean Proof Assistant]] - programming language and proof assistant used to check definitions, evidence, and properties over modeled inputs.

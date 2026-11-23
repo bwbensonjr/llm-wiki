@@ -591,3 +591,12 @@ so the log stays greppable by the stable `## [` prefix.
 - Raw twins are immutable and keep their `inbox-files/` sources, so for these four the twin and summary `source:` differ; `raw:` links them.
 - Left alone: [[the-development-of-chez-scheme]], [[a-nanopass-framework-for-commercial-compiler-development]], and [[implementation-strategies-for-first-class-continuations]] record working `doi.org` URLs rather than the queued `epdf` and Springer strings.
 
+
+## [2026-11-23] ingest: The Usefulness of Useless Knowledge
+
+- Run: unattended (`ingest-inbox`). Source: https://www.ias.edu/sites/default/files/library/UsefulnessHarpers.pdf. Converter: docling; acquisition: primary. Twin: `raw/2026-11-23-usefulnessharpers.md`.
+- Created [[the-usefulness-of-useless-knowledge]], entity [[abraham-flexner]], and concept [[curiosity-driven-research]]. Index updated. The summary connects the argument to [[the-llvm-compiler-infrastructure]].
+- Curator note preserved in significance: pursuing knowledge and following passions can enable progress without directly targeting it.
+- Tags minted: `curiosity-driven-research`. Reused: `education`.
+- Figures: none localized (PDF route); no figures promoted or distilled. Extraction contains minor OCR and column-order artifacts but the essay is complete and legible.
+- Inbox entry checked off in place.
