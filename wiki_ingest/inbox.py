@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import List, Optional
 from urllib.parse import urlparse
 
-from .slug import fallback_name, slugify
+from source_ingest import extract_doi, fallback_name, slugify
 
 DROP_DIR = "inbox-files"
 STATES = {" ": "unprocessed", "x": "ingested", "!": "parked", "-": "dead"}
@@ -78,8 +78,6 @@ def read(path="inbox.md"):
 
 def default_extension(source):
     """`pdf` for a paper-like source, `md` for a web page that needs assembly."""
-    from .acquire import extract_doi
-
     path = urlparse(source).path.lower()
     if path.endswith((".pdf", ".ps", ".ps.gz", ".eps")) or extract_doi(source):
         return "pdf"

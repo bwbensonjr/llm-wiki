@@ -303,9 +303,9 @@ is the `lint` command's job, not ingest's.
 
 ## Converter routing (Phase 1)
 
-Capture is identical on both paths — `file <uri-or-path>` and `ingest-inbox` both
-shell out to the same `wiki-capture` CLI, which detects content type (fetched
-content type takes precedence over extension) and routes:
+`file <uri-or-path>` and `ingest-inbox` both use `wiki-capture` to write the raw
+twin. It delegates acquisition and conversion to `source-ingest`, which uses
+the fetched content type ahead of the URL extension. [Backend setup and settings](https://github.com/bwbensonjr/source-ingest#backends-and-configuration)
 
 - **YouTube video URL** (`youtube.com`, `www.`/`m.`/`music.` subdomains, `youtu.be`)
   → **YouTube transcript route**, recognized by host *before* any content-type probe
@@ -460,8 +460,9 @@ in `.gitignore`.
 
 ## Python
 
-This repo's converter is a `uv` project (`pyproject.toml` at root). Use `uv`,
-not `pip`. Strings use double quotes. The CLI entry point is `wiki-capture`.
+This repo's `uv` project exposes `wiki-capture` and pins the standalone
+`source-ingest` dependency in `uv.lock`. Install with `uv sync --locked --python 3.13`.
+Use `uv` for Python package management and double quotes for strings.
 
 ## Toolchain (mise)
 

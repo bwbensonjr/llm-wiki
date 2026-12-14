@@ -9,7 +9,7 @@ or raising for designated failure URLs).
 import pytest
 import requests
 
-from wiki_ingest.convert import JINA_ENDPOINT
+JINA_ENDPOINT = "https://r.jina.ai/"
 
 
 class FakeResponse:

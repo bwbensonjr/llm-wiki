@@ -36,8 +36,9 @@ import json
 import os
 import sys
 
-from .convert import AcquisitionError, ConversionError, capture
-from .detect import DetectionError
+from source_ingest import AcquisitionError, ConversionError, DetectionError, canonical_source
+
+from .capture import capture
 
 
 def _emit(payload, stream=None):
@@ -142,8 +143,6 @@ def main(argv=None):
         parser.error("a source is required unless --pending or --drop-path is given")
 
     if args.canonical:
-        from .youtube import canonical_source
-
         _emit({"source": canonical_source(args.source)})
         return 0
 

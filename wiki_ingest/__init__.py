@@ -1,1 +1,1 @@
-"""Converter tooling for the llm-wiki resource-ingestion pipeline (Phase 1)."""
+"""Wiki capture, raw twin storage, and inbox tooling."""

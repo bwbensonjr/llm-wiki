@@ -6,7 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from wiki_ingest import cli, convert, inbox
+from source_ingest import AcquisitionError
+
+from wiki_ingest import cli, inbox
 
 REPO_INBOX = Path(__file__).resolve().parent.parent / "inbox.md"
 
@@ -135,7 +137,7 @@ def test_cli_drop_path(tmp_path, capsys):
 
 def test_cli_error_json_carries_attempts(tmp_path, capsys, monkeypatch):
     def failing(*args, **kwargs):
-        raise convert.AcquisitionError(
+        raise AcquisitionError(
             "Jina Reader request failed; also tried: ...",
             attempts=[{"step": "primary", "url": "u", "outcome": "stub: bot check"}],
             title="A Title",
@@ -148,10 +150,9 @@ def test_cli_error_json_carries_attempts(tmp_path, capsys, monkeypatch):
     assert err["title"] == "A Title"
 
 
-def test_cli_source_url_success_json(tmp_path, capsys, monkeypatch):
-    local = tmp_path / "copy.pdf"
-    local.write_bytes(b"%PDF-1.4")
-    monkeypatch.setattr(convert, "_convert_docling", lambda s: "# Real Title\n\nBody.\n")
+def test_cli_source_url_success_json(tmp_path, capsys):
+    local = tmp_path / "copy.html"
+    local.write_text("<h1>Real Title</h1><p>Body.</p>", encoding="utf-8")
     code = cli.main(
         [str(local), "--source-url", "https://example.org/real.pdf", "--raw-dir", str(tmp_path / "raw")]
     )
@@ -160,3 +161,10 @@ def test_cli_source_url_success_json(tmp_path, capsys, monkeypatch):
     assert out["source"] == "https://example.org/real.pdf"
     assert out["acquired_via"] == "manual"
     assert out["local_copy"] == str(local)
+
+    twin = Path(out["raw_path"])
+    assert twin.name.endswith("-real-title.md")
+    text = twin.read_text()
+    assert "source: https://example.org/real.pdf\n" in text
+    assert f"local-copy: {local}\n" in text
+    assert "acquired-via: manual\n" in text

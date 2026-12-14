@@ -19,9 +19,9 @@ The current state of the knolwedge wiki is available at
 
 ## Sources
 
-`wiki-capture` routes by source: web pages through Jina Reader, PDFs through
-Docling, PostScript through ghostscript then Docling, other documents through
-MarkItDown, and YouTube videos through their transcript.
+`wiki-capture` uses `source-ingest` to convert web pages, PDFs, PostScript,
+YouTube transcripts, and local documents. The wiki command writes the raw twin
+and handles the inbox. [Backend setup and settings](https://github.com/bwbensonjr/source-ingest#backends-and-configuration)
 
 ## Ingesting via `inbox.md`
 
@@ -127,8 +127,10 @@ mise exec -- uv run --no-sync wiki-capture --canonical 'https://youtu.be/dQw4w9W
 ```
 
 This check assumes the uv project environment is already installed. For first
-setup, run `mise exec -- uv sync` with access to dependency downloads and a
-writable cache.
+setup, run `mise exec -- uv sync --locked --python 3.13` with access to GitHub
+and Python dependency downloads. Use the Python version pinned in `mise.toml`
+so the locked converter dependencies have compatible wheels. The committed
+lockfile pins the `source-ingest` revision.
 
 If the default uv cache is outside the sandbox's writable paths, set
 `UV_CACHE_DIR` to a runner-approved writable directory. For example, if the
